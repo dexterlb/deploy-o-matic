@@ -46,7 +46,7 @@
             ${pkgs.nixos-rebuild-ng}/bin/nixos-rebuild --no-reexec \
               --target-host "ssh://${sshStr}" \
               --store-path "${toplevel}" \
-              --elevate=sudo \
+              --elevate=sudo --ask-elevate-password \
               "$1"
           ''
         else
