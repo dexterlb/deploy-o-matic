@@ -33,6 +33,9 @@
           sshStr = if host.deploy ? sshUser
             then "${host.deploy.sshUser}@${host.deploy.hostname}"
             else host.deploy.hostname;
+          elevateArg = if host.deploy ? ask-elevate-password && !host.deploy.ask-elevate-password
+            then ""
+            else "--ask-elevate-password";
         in if host ? deploy then
           pkgs.writeShellScriptBin "deploy-${host.hostname}" ''
             set -euo pipefail
@@ -46,7 +49,7 @@
             ${pkgs.nixos-rebuild-ng}/bin/nixos-rebuild --no-reexec \
               --target-host "ssh://${sshStr}" \
               --store-path "${toplevel}" \
-              --elevate=sudo --ask-elevate-password \
+              --elevate=sudo ${elevateArg} \
               "$1"
           ''
         else
